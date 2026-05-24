@@ -1,5 +1,5 @@
 import skillsManifest from '../data/skills-manifest.json';
-import type { SoulDelta, SoulKey } from './SanHun';
+import type { SanHun, SoulDelta, SoulKey } from './SanHun';
 
 export type SkillCategory =
   | 'attack'
@@ -92,6 +92,20 @@ export function getScenarioTemplate(eventId: string): ScenarioTemplate | undefin
 
 export function getAllScenarioTemplates(): ScenarioTemplate[] {
   return SCENARIO_TEMPLATES;
+}
+
+export function getSkillsByIds(ids: string[]): SkillDef[] {
+  return ids
+    .map((id) => skillById.get(id))
+    .filter((skill): skill is SkillDef => skill !== undefined);
+}
+
+export function resolveSkillPower(skill: SkillDef, souls: SanHun, effectValue: number): number {
+  if (!skill.soulAffinity) return effectValue;
+  const dominant = souls.dominant();
+  if (dominant === skill.soulAffinity) return Math.round(effectValue * 1.5);
+  if (souls[skill.soulAffinity] > 0) return Math.round(effectValue * 1.2);
+  return effectValue;
 }
 
 export function getRecommendedSkillsForScenario(eventId: string): SkillDef[] {

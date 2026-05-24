@@ -1,0 +1,33 @@
+---
+description: TypeScript 与 Phaser 代码规范
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# 代码规范
+
+## 原则
+
+- 最小 diff；匹配现有命名与模块划分
+- 业务列表放 JSON manifest + Registry，场景内不硬编码
+- 存档仅经 `StoryDirector.persist()` / `applyEncounterResult()`
+
+## 示例
+
+```typescript
+// ✅ 数据驱动
+const enc = getEncounter('wangxiang_battle_memory');
+
+// ❌ 避免
+const SKILLS = ['军令决', '长刀横斩']; // 应读 skills-manifest
+```
+
+## 新 Scene
+
+1. 文件放 `src/scenes/`
+2. 注册到 `src/game/Game.ts` 的 `scene` 数组
+3. 若对应十三站，更新 `stations-manifest.json` + 文档
+
+## 新 manifest 字段
+
+更新 `docs/architecture/DATA-MANIFESTS.md` 与 CHANGELOG。

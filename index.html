@@ -79,6 +79,58 @@
       </div>
     </div>
 
+    <div id="battle-ui" class="battle-ui hidden">
+      <div class="battle-panel">
+        <header class="battle-header">
+          <div>
+            <h2 id="battle-title" class="battle-title"></h2>
+            <span id="battle-type" class="battle-type"></span>
+          </div>
+          <div class="battle-meta">
+            <span id="battle-turn" class="battle-turn"></span>
+            <span id="battle-goal" class="battle-goal"></span>
+          </div>
+        </header>
+        <div class="battle-arena">
+          <div class="battle-combatant battle-combatant-player">
+            <div id="battle-player-portrait" class="battle-portrait"></div>
+            <div class="battle-combatant-info">
+              <span id="battle-player-name" class="battle-name"></span>
+              <div class="battle-bar-wrap">
+                <span class="battle-bar-label">气势</span>
+                <div class="battle-bar"><div id="battle-player-bar" class="battle-bar-fill"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="battle-vs">VS</div>
+          <div class="battle-combatant battle-combatant-opponent">
+            <div id="battle-opponent-portrait" class="battle-portrait"></div>
+            <div class="battle-combatant-info">
+              <span id="battle-opponent-name" class="battle-name"></span>
+              <div class="battle-bar-wrap">
+                <span class="battle-bar-label">气势</span>
+                <div class="battle-bar"><div id="battle-opponent-bar" class="battle-bar-fill battle-bar-opponent"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="battle-insight-row" class="battle-extra-row hidden">
+          <span class="battle-bar-label">照见</span>
+          <div class="battle-bar battle-bar-insight"><div id="battle-insight-bar" class="battle-bar-fill battle-bar-insight-fill"></div></div>
+        </div>
+        <div id="battle-trial-row" class="battle-extra-row hidden">
+          <span class="battle-bar-label">审判</span>
+          <div class="battle-bar battle-bar-trial"><div id="battle-trial-bar" class="battle-bar-fill battle-bar-trial-fill"></div></div>
+        </div>
+        <div class="battle-body">
+          <div id="battle-log" class="battle-log"></div>
+          <div id="battle-skills" class="battle-skills"></div>
+        </div>
+        <div id="battle-outcome" class="battle-outcome hidden"></div>
+        <button type="button" id="battle-dismiss-btn" class="battle-dismiss">继续</button>
+      </div>
+    </div>
+
     <div id="game-overlays" class="game-overlays hidden">
     <aside id="player-attrs" class="player-attrs">
       <header class="attrs-header">

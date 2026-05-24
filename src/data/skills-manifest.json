@@ -51,7 +51,8 @@
       "soulAffinity": null,
       "cooldown": 4,
       "effects": [
-        { "type": "soul_dominant_buff", "target": "self", "value": 1 }
+        { "type": "soul_dominant_buff", "target": "self", "value": 1 },
+        { "type": "insight", "target": "self", "value": 2 }
       ]
     },
     {

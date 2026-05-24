@@ -1,3 +1,5 @@
+import type { BattleEncounterDef } from './EncounterRegistry';
+import type { BattleOutcome, BattleResult } from './combat/BattleState';
 import { SanHun, type SoulDelta } from './SanHun';
 
 export interface SavePayload {
@@ -7,6 +9,7 @@ export interface SavePayload {
   maxUnlockedOrder: number;
   sceneKey: string;
   flags: Record<string, boolean>;
+  battleResults: Record<string, BattleOutcome>;
 }
 
 export class StoryDirector {
@@ -15,6 +18,7 @@ export class StoryDirector {
   static completedStations: string[] = [];
   static maxUnlockedOrder = 1;
   static flags = new Map<string, boolean>();
+  static battleResults: Record<string, BattleOutcome> = {};
 
   static persist(partial?: Partial<SavePayload>): void {
     if (partial?.completedStations) {
@@ -32,6 +36,7 @@ export class StoryDirector {
       maxUnlockedOrder: this.maxUnlockedOrder,
       sceneKey: partial?.sceneKey ?? existing?.sceneKey ?? 'DifuOverworldScene',
       flags: Object.fromEntries(this.flags),
+      battleResults: { ...this.battleResults },
       ...partial,
     };
     localStorage.setItem(key, JSON.stringify(data));
@@ -54,7 +59,23 @@ export class StoryDirector {
     this.completedStations = data.completedStations ?? [];
     this.maxUnlockedOrder = data.maxUnlockedOrder ?? 1;
     this.flags = new Map(Object.entries(data.flags ?? {}));
+    this.battleResults = data.battleResults ?? {};
     return true;
+  }
+
+  static applyEncounterResult(encounter: BattleEncounterDef, result: BattleResult): void {
+    this.battleResults[encounter.id] = result.outcome;
+    if (result.outcome === 'win' || result.outcome === 'draw') {
+      if (encounter.soulReward) {
+        this.applySoul(encounter.soulReward);
+      }
+      if (encounter.flagsOnWin) {
+        for (const [key, value] of Object.entries(encounter.flagsOnWin)) {
+          this.flags.set(key, value);
+        }
+      }
+    }
+    this.persist();
   }
 
   static applySoul(delta: SoulDelta): void {

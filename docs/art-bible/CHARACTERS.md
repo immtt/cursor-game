@@ -1,5 +1,7 @@
 # 十三站 · 人物与站代表
 
+> 画风与资源路径见 [`STYLE.md`](STYLE.md) · 玩法见 [`../product/GAMEPLAY.md`](../product/GAMEPLAY.md)
+
 ## 分层
 
 - **核心人物**：贯穿剧情（玩家将军、孟婆、副将陈笙等）

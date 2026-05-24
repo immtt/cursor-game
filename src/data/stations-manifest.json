@@ -64,7 +64,7 @@
       "portraitPath": "/assets/characters/stations/station_05_default",
       "aliasPortraitOf": null,
       "mapNodeId": "node_05",
-      "sceneKey": null
+      "sceneKey": "JinjiScene"
     },
     {
       "id": "station_06",

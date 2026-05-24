@@ -1,8 +1,10 @@
 import Phaser from 'phaser';
 import { BootScene } from '../scenes/BootScene';
+import { BattleScene } from '../scenes/BattleScene';
 import { DifuOverworldScene } from '../scenes/DifuOverworldScene';
 import { EgoulingScene } from '../scenes/EgoulingScene';
 import { HuangquanScene } from '../scenes/HuangquanScene';
+import { JinjiScene } from '../scenes/JinjiScene';
 import { TudiMiaoScene } from '../scenes/TudiMiaoScene';
 import { TudiReceptionScene } from '../scenes/TudiReceptionScene';
 import { WangxiangScene } from '../scenes/WangxiangScene';
@@ -41,6 +43,8 @@ export function createGame(dialogue: DialogueUI, startScene = 'TudiReceptionScen
       HuangquanScene,
       WangxiangScene,
       EgoulingScene,
+      JinjiScene,
+      BattleScene,
     ],
   });
 

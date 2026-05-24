@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "encounters": [
+    {
+      "id": "wangxiang_battle_memory",
+      "eventId": "wangxiang_flashback",
+      "encounterType": "flashback",
+      "name": "生前战阵",
+      "opponentDisplayName": "旧时敌将",
+      "introLines": [
+        { "text": "望乡台的风里，忽然传来金铁交鸣——" },
+        { "speaker": "你", "text": "这声音……我曾在某场仗里听过。" }
+      ],
+      "playerCharacterId": "player",
+      "opponentCharacterId": "fujiang",
+      "allyCharacterIds": [],
+      "playerSkillIds": [
+        "player_blade_strike",
+        "player_military_order",
+        "player_soul_resonance"
+      ],
+      "opponentSkillIds": ["fujiang_strike", "fujiang_strike", "fujiang_guard"],
+      "winCondition": {
+        "type": "scripted",
+        "beats": ["阵前冲锋", "刀光交错", "生前一瞬"]
+      },
+      "loseCondition": { "type": "momentum_zero" },
+      "soulReward": { "wu": 1 },
+      "flagsOnWin": { "saw_past_battle": true }
+    },
+    {
+      "id": "huangquan_phantom_duel",
+      "eventId": "huangquan_memories",
+      "encounterType": "projection",
+      "name": "执念照面",
+      "introLines": [
+        { "speaker": "幻影", "text": "你不敢看的，不是路，是你自己。" },
+        { "text": "黄泉路的雾凝成一张与你相似的面孔。" }
+      ],
+      "playerCharacterId": "player",
+      "opponentCharacterId": "phantom",
+      "allyCharacterIds": [],
+      "playerSkillIds": [
+        "player_soul_resonance",
+        "player_road_pass_ward",
+        "player_blade_strike"
+      ],
+      "opponentSkillIds": [
+        "phantom_obsession",
+        "phantom_karmic_shadow",
+        "phantom_knot_bind"
+      ],
+      "winCondition": { "type": "reach_insight", "threshold": 5 },
+      "loseCondition": { "type": "momentum_zero" },
+      "soulReward": { "ren": 1 },
+      "flagsOnWin": { "phantom_revealed": true }
+    },
+    {
+      "id": "egouling_killing_trial",
+      "eventId": "egouling_trial",
+      "encounterType": "trial",
+      "name": "杀戮审判",
+      "introLines": [
+        { "speaker": "头犬", "text": "你身上有杀气。你自己闻得到吗？" },
+        { "text": "铁链拖地的声音越来越近。这不是生死斗，是一场审判。" }
+      ],
+      "playerCharacterId": "player",
+      "opponentCharacterId": "head_dog",
+      "allyCharacterIds": ["fujiang"],
+      "playerSkillIds": [
+        "player_military_order",
+        "player_blade_strike",
+        "player_road_pass_ward",
+        "player_soul_resonance"
+      ],
+      "opponentSkillIds": [
+        "head_dog_sniff_hunt",
+        "head_dog_pack_hunt",
+        "head_dog_slaughter_trial"
+      ],
+      "winCondition": { "type": "trial_balance", "favorPlayer": 2 },
+      "loseCondition": { "type": "momentum_zero" },
+      "soulReward": { "zhi": 1 },
+      "flagsOnWin": { "egouling_trial_passed": true }
+    },
+    {
+      "id": "jinji_martial_test",
+      "eventId": "jinji_stealth",
+      "encounterType": "martial_test",
+      "name": "武力试炼",
+      "opponentDisplayName": "试炼木人",
+      "introLines": [
+        { "text": "金鸡山的晨光照出一排木人桩。" },
+        { "speaker": "你", "text": "且试刀锋——看看这具魂体还剩多少武力。" }
+      ],
+      "playerCharacterId": "player",
+      "opponentCharacterId": null,
+      "allyCharacterIds": ["she"],
+      "playerSkillIds": [
+        "player_blade_strike",
+        "player_military_order",
+        "player_soul_resonance"
+      ],
+      "opponentSkillIds": [],
+      "winCondition": {
+        "type": "martial_test",
+        "surviveTurns": 5,
+        "dealDamage": 12
+      },
+      "loseCondition": { "type": "momentum_zero" },
+      "soulReward": { "zhi": 1 },
+      "flagsOnWin": { "martial_test_done": true }
+    }
+  ]
+}

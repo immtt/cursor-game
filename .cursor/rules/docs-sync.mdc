@@ -1,0 +1,29 @@
+---
+description: 代码或功能变更后必须同步更新文档与 CHANGELOG
+alwaysApply: true
+---
+
+# 文档同步规则
+
+完成任何代码、数据或美术变更后，**在同一任务内**更新文档，不要留到下次。
+
+## 必做
+
+1. 查 [`docs/README.md`](docs/README.md) 的「变更同步地图」，更新对应文档
+2. 用户可见改动 → [`CHANGELOG.md`](CHANGELOG.md) `[Unreleased]`
+3. manifest 字段变化 → [`docs/architecture/DATA-MANIFESTS.md`](docs/architecture/DATA-MANIFESTS.md)
+4. 立绘变更 → [`docs/art-bible/STYLE.md`](docs/art-bible/STYLE.md) + `public/assets/characters/archive/README.md`
+
+## 不做
+
+- 不要为微小 typo 新建整篇文档
+- 不要创建用户未要求的额外 markdown（文档体系维护除外）
+- 文档描述须与代码实际行为一致；过时描述立即删改
+
+## 完成前自检
+
+```
+[ ] docs/ 相关页已更新
+[ ] CHANGELOG [Unreleased] 已更新
+[ ] AGENTS.md 检查清单已满足
+```

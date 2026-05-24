@@ -1,6 +1,7 @@
 import { StoryDirector } from './StoryDirector';
 import { createGame } from './Game';
 import { SanHun } from './SanHun';
+import { BattleUI } from '../ui/BattleUI';
 import { DialogueUI } from '../ui/DialogueUI';
 import { PlayerAttributesPanel } from '../ui/PlayerAttributesPanel';
 import { VirtualJoystick } from '../ui/VirtualJoystick';
@@ -9,6 +10,7 @@ const BUILD_TAG = 'v2026-05-23-iso-map';
 
 export class GameFlow {
   private dialogue = new DialogueUI();
+  private battle = new BattleUI();
   private attrs = new PlayerAttributesPanel();
   private joystick: VirtualJoystick | null = null;
 
@@ -65,6 +67,8 @@ export class GameFlow {
 
     const startScene = resume ? 'DifuOverworldScene' : 'TudiReceptionScene';
     const game = createGame(this.dialogue, startScene);
+    game.registry.set('battle', this.battle);
+    document.addEventListener('souls-updated', () => this.attrs.refresh());
     this.joystick = new VirtualJoystick(() => {
       game.registry.set('joystick', { dx: this.joystick!.dx, dy: this.joystick!.dy });
     });

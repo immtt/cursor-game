@@ -1,7 +1,10 @@
 import Phaser from 'phaser';
 import { PlayerControllerIso } from '../game/PlayerControllerIso';
+import { BattleLauncher } from '../game/combat/BattleLauncher';
+import type { BattleResult } from '../game/combat/BattleState';
 import { getStation } from '../game/StationRegistry';
 import { StoryDirector } from '../game/StoryDirector';
+import type { BattleUI } from '../ui/BattleUI';
 import type { DialogueUI } from '../ui/DialogueUI';
 
 export abstract class BaseStationScene extends Phaser.Scene {
@@ -61,6 +64,16 @@ export abstract class BaseStationScene extends Phaser.Scene {
       StoryDirector.completeStation(station.id, station.order);
     }
     this.scene.start(this.returnScene, { dialogue: this.dialogue });
+  }
+
+  protected async runBattle(encounterId: string): Promise<BattleResult> {
+    this.blocked = true;
+    this.controller.blocked = true;
+    const battle = this.registry.get('battle') as BattleUI;
+    const result = await BattleLauncher.start(this, encounterId, this.dialogue, battle);
+    this.controller.blocked = false;
+    this.blocked = false;
+    return result;
   }
 
   update(): void {
