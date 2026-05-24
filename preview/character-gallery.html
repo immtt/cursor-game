@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>十三站 · 人物资料库审核</title>
+    <link rel="stylesheet" href="/preview/gallery.css" />
+  </head>
+  <body>
+    <header>
+      <h1>十三站 · 人物资料库</h1>
+      <p id="stats" class="stats">加载中…</p>
+      <div class="toolbar">
+        <button type="button" id="btn-refresh">刷新</button>
+        <button type="button" id="btn-map">地府地图</button>
+        <button type="button" id="btn-export">导出审核状态</button>
+      </div>
+    </header>
+    <main>
+      <section>
+        <h2>核心角色（7）</h2>
+        <div id="grid-core" class="grid"></div>
+      </section>
+      <section>
+        <h2>十三站代表（13）</h2>
+        <div id="grid-station" class="grid"></div>
+      </section>
+    </main>
+
+    <div id="modal" class="modal" role="dialog" aria-modal="true">
+      <div class="modal-panel">
+        <img id="modal-img" alt="" />
+        <div class="modal-side">
+          <h3 id="modal-title"></h3>
+          <p id="modal-sub" class="modal-sub"></p>
+          <p id="modal-bio" class="modal-bio"></p>
+          <p id="modal-path" class="path-hint"></p>
+          <div class="modal-actions">
+            <button type="button" data-set-status="approved">通过</button>
+            <button type="button" data-set-status="kept">保留</button>
+            <button type="button" data-set-status="rejected">打回</button>
+            <button type="button" data-set-status="pending">待审核</button>
+            <button type="button" class="modal-close">关闭</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/preview/gallery.ts"></script>
+  </body>
+</html>

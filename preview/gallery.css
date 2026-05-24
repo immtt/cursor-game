@@ -1,0 +1,274 @@
+:root {
+  --bg: #0c0e14;
+  --panel: #161a24;
+  --border: #2a3142;
+  --text: #e8ecf4;
+  --muted: #8b95a8;
+  --gold: #c9a227;
+  --approved: #3d9a6a;
+  --rejected: #c45c5c;
+  --pending: #6b7a99;
+  --kept: #7a6bb8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 16px 24px;
+  background: rgba(12, 14, 20, 0.92);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.stats {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stats strong {
+  color: var(--gold);
+}
+
+.toolbar {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+button:hover {
+  border-color: var(--gold);
+}
+
+main {
+  padding: 20px 24px 48px;
+}
+
+section h2 {
+  margin: 24px 0 12px;
+  font-size: 1rem;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  display: block;
+  background: #0a0c10;
+}
+
+.card .meta {
+  padding: 10px 12px;
+}
+
+.card .name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.card .sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.card-station .name {
+  color: var(--gold);
+}
+
+.event-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  padding: 2px 6px;
+  margin-right: 6px;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  background: rgba(201, 162, 39, 0.12);
+  color: var(--gold);
+  border: 1px solid rgba(201, 162, 39, 0.25);
+}
+
+.modal-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.card-bio {
+  margin: 6px 0 0;
+  font-size: 0.68rem;
+  color: var(--muted);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.modal-bio {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text);
+  line-height: 1.55;
+  padding: 10px 12px;
+  background: rgba(201, 162, 39, 0.06);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 6px 6px 0;
+}
+
+.modal-bio:empty {
+  display: none;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.badge.approved {
+  background: rgba(61, 154, 106, 0.2);
+  color: var(--approved);
+}
+
+.badge.rejected {
+  background: rgba(196, 92, 92, 0.2);
+  color: var(--rejected);
+}
+
+.badge.pending {
+  background: rgba(107, 122, 153, 0.2);
+  color: var(--pending);
+}
+
+.badge.kept {
+  background: rgba(122, 107, 184, 0.25);
+  color: var(--kept);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.75);
+  padding: 24px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-panel {
+  max-width: 960px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 0;
+}
+
+@media (max-width: 720px) {
+  .modal-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+.modal-panel img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #080a0e;
+}
+
+.modal-side {
+  padding: 20px;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-side h3 {
+  margin: 0;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-actions button.active {
+  border-color: var(--gold);
+  background: rgba(201, 162, 39, 0.12);
+}
+
+.path-hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  word-break: break-all;
+}

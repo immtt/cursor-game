@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>十三站</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body class="ink-mode">
+    <p id="build-tag" class="build-tag" aria-hidden="true"></p>
+    <p id="boot-error" class="boot-error hidden" role="alert"></p>
+    <div id="intro-screen" class="ink-screen intro-screen">
+      <div class="ink-scroll">
+        <h1 class="ink-title">十三站</h1>
+        <p class="ink-lead">引子</p>
+        <div class="ink-body">
+          <p>地府非惩罚之地，而是一套绝对中立的净化系统。它剥离灵魂的执念，使其回归纯净，重新投入轮回。</p>
+          <p>但对每一个亡魂而言，「绝对中立」往往意味着无情的撕裂——尘世的眷恋，与阴律的无情，在此交锋。</p>
+          <p>你不记得自己如何死去，只记得一个名字，和一种必须完成某事的焦灼。路引上写着两个名字，墨迹互相渗透。</p>
+          <p>这一路共有<strong>十三站</strong>。你的选择并不以「对或错」呈现——行走、停留、倾听、沉默，都在塑造你的三魂。</p>
+          <p>仁魂、执魂、悟魂，将随你的抉择浮现于魂相之中，最终决定你的去路。</p>
+          <p>当最后一站已在眼前，你所累积的，将决定唯一的归处。</p>
+        </div>
+        <button type="button" id="intro-continue-btn" class="ink-btn">读毕 · 继续</button>
+      </div>
+    </div>
+
+    <div id="player-select" class="ink-screen player-select hidden">
+      <div class="ink-card player-select-card">
+        <h1 class="ink-title">留下名号</h1>
+        <p class="ink-sub">入地府前，请留下你的名号</p>
+        <label class="ink-label" for="player-id-input">旅人名号</label>
+        <input
+          id="player-id-input"
+          class="ink-input player-id-input"
+          type="text"
+          maxlength="16"
+          placeholder="2–16 字，如：无名将军"
+          autocomplete="off"
+        />
+        <p id="player-id-error" class="player-id-error"></p>
+        <div id="player-recent" class="player-recent"></div>
+        <div class="player-select-actions">
+          <button id="player-start-btn" type="button" class="ink-btn ink-btn-primary">
+            踏上黄泉路
+          </button>
+          <button id="player-resume-btn" type="button" class="ink-btn ink-btn-secondary hidden">
+            继续上次旅程
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="game-container" class="game-container"></div>
+
+    <div id="reception-loading" class="reception-loading hidden" aria-live="polite">
+      <p class="reception-loading-title">踏入黄泉路</p>
+      <p class="reception-loading-sub">路引在手，前方便是十三站……</p>
+    </div>
+
+    <div id="dialogue-ui" class="dialogue-ui hidden">
+      <div class="dialogue-box">
+        <div class="dialogue-portrait-wrap">
+          <div id="dialogue-portrait" class="dialogue-portrait"></div>
+        </div>
+        <div class="dialogue-panel">
+          <div id="dialogue-name" class="dialogue-name"></div>
+          <div id="dialogue-text" class="dialogue-text"></div>
+          <p class="dialogue-hint">
+            空格 / 点击继续
+            <button type="button" id="dialogue-skip-btn" class="dialogue-skip">跳过</button>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="game-overlays" class="game-overlays hidden">
+    <aside id="player-attrs" class="player-attrs">
+      <header class="attrs-header">
+        <span class="attrs-title">魂相</span>
+        <span id="attrs-player-name" class="attrs-name">旅人</span>
+      </header>
+      <div class="attr-row" data-soul="ren">
+        <div class="attr-label-wrap">
+          <span class="attr-label">仁</span>
+          <span class="attr-desc">慈悲</span>
+        </div>
+        <div class="attr-bar"><div class="attr-fill attr-fill-ren"></div></div>
+        <span class="attr-val">0</span>
+      </div>
+      <div class="attr-row" data-soul="zhi">
+        <div class="attr-label-wrap">
+          <span class="attr-label">执</span>
+          <span class="attr-desc">执念</span>
+        </div>
+        <div class="attr-bar"><div class="attr-fill attr-fill-zhi"></div></div>
+        <span class="attr-val">0</span>
+      </div>
+      <div class="attr-row" data-soul="wu">
+        <div class="attr-label-wrap">
+          <span class="attr-label">悟</span>
+          <span class="attr-desc">超脱</span>
+        </div>
+        <div class="attr-bar"><div class="attr-fill attr-fill-wu"></div></div>
+        <span class="attr-val">0</span>
+      </div>
+      <p class="attrs-foot">选择塑造魂魄，决定轮回去向</p>
+    </aside>
+
+    <div id="map-hud" class="map-hud hidden">
+      <span id="map-coords">坐标 —</span>
+      <span id="map-compass">北 ↑</span>
+      <span id="map-next">下一站 —</span>
+    </div>
+    <div id="controls-hud" class="controls-hud hidden">WASD / 方向键 移动</div>
+    <div id="dev-panel" class="dev-panel hidden"></div>
+    <div id="joystick-zone" class="joystick-zone hidden">
+      <div id="joystick-base" class="joystick-base">
+        <div id="joystick-stick" class="joystick-stick"></div>
+      </div>
+    </div>
+    </div>
+    <script>
+      document.getElementById('intro-screen')?.classList.remove('hidden');
+      document.getElementById('build-tag').textContent = '加载中…';
+      function showAfterNameSubmit() {
+        var loading = document.getElementById('reception-loading');
+        var overlays = document.getElementById('game-overlays');
+        if (loading) loading.classList.remove('hidden');
+        if (overlays) {
+          overlays.classList.remove('hidden');
+          overlays.style.display = 'block';
+        }
+        document.body.classList.add('game-reception');
+      }
+      document.getElementById('player-start-btn')?.addEventListener('click', showAfterNameSubmit);
+      document.getElementById('player-id-input')?.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') showAfterNameSubmit();
+      });
+    </script>
+  </body>
+</html>

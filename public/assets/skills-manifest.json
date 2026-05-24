@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "id": "player_military_order",
+      "name": "军令决",
+      "ownerId": "player",
+      "description": "以将军之威下达决断，在场景审判中强行推进一条证词线。",
+      "category": "judgment",
+      "tags": ["trial", "judgment"],
+      "soulAffinity": "zhi",
+      "cooldown": 2,
+      "effects": [
+        { "type": "scenario_advance", "target": "scenario", "value": 1 },
+        { "type": "soul_shift", "target": "self", "soulDelta": { "zhi": 1 } }
+      ]
+    },
+    {
+      "id": "player_blade_strike",
+      "name": "长刀横斩",
+      "ownerId": "player",
+      "description": "挥刀斩破阻碍，对敌方意图造成直接压制。",
+      "category": "attack",
+      "tags": ["combat", "pressure"],
+      "soulAffinity": "zhi",
+      "cooldown": 1,
+      "effects": [
+        { "type": "pressure", "target": "enemy", "value": 2 }
+      ]
+    },
+    {
+      "id": "player_road_pass_ward",
+      "name": "路引护持",
+      "ownerId": "player",
+      "description": "以双名路引护体，抵挡一次审判或欺诈判定。",
+      "category": "defense",
+      "tags": ["trial", "deception", "defense"],
+      "soulAffinity": "ren",
+      "cooldown": 3,
+      "effects": [
+        { "type": "block_judgment", "target": "self", "value": 1 }
+      ]
+    },
+    {
+      "id": "player_soul_resonance",
+      "name": "三魂共鸣",
+      "ownerId": "player",
+      "description": "引动当前主导之魂，在场景中获得对应加成。",
+      "category": "special",
+      "tags": ["soul", "adaptive"],
+      "soulAffinity": null,
+      "cooldown": 4,
+      "effects": [
+        { "type": "soul_dominant_buff", "target": "self", "value": 1 }
+      ]
+    },
+    {
+      "id": "tudi_po_verify_pass",
+      "name": "路引核验",
+      "ownerId": "tudi_po",
+      "description": "查验对方路引真伪，在欺诈辨识场景中揭露一层伪装。",
+      "category": "judgment",
+      "tags": ["deception", "trial", "verify"],
+      "cooldown": 2,
+      "effects": [
+        { "type": "reveal_deception", "target": "enemy", "value": 1 }
+      ]
+    },
+    {
+      "id": "tudi_po_guiding_words",
+      "name": "接引温言",
+      "ownerId": "tudi_po",
+      "description": "以冷面温语安抚旅魂，恢复己方场景行动力。",
+      "category": "support",
+      "tags": ["support", "rest"],
+      "cooldown": 2,
+      "effects": [
+        { "type": "restore_action", "target": "ally", "value": 1 },
+        { "type": "soul_shift", "target": "ally", "soulDelta": { "ren": 1 } }
+      ]
+    },
+    {
+      "id": "tudi_po_cold_watch",
+      "name": "冷眼旁观",
+      "ownerId": "tudi_po",
+      "description": "暂不行干预，令敌方下一回合无法隐藏意图。",
+      "category": "special",
+      "tags": ["trial", "debuff"],
+      "cooldown": 3,
+      "effects": [
+        { "type": "expose_intent", "target": "enemy", "value": 1 }
+      ]
+    },
+    {
+      "id": "meng_po_soup",
+      "name": "孟婆汤",
+      "ownerId": "meng_po",
+      "description": "以汤鼎之力模糊敌方记忆，降低其在记忆类场景中的举证权重。",
+      "category": "debuff",
+      "tags": ["memory", "debuff"],
+      "cooldown": 2,
+      "effects": [
+        { "type": "memory_fade", "target": "enemy", "value": 2 }
+      ]
+    },
+    {
+      "id": "meng_po_memory_strip",
+      "name": "记忆剥离",
+      "ownerId": "meng_po",
+      "description": "强行剥离一段执念记忆，在回溯场景中打开隐藏选项。",
+      "category": "special",
+      "tags": ["memory", "flashback"],
+      "cooldown": 4,
+      "effects": [
+        { "type": "unlock_memory_path", "target": "scenario", "value": 1 }
+      ]
+    },
+    {
+      "id": "meng_po_last_glance",
+      "name": "最后一瞥",
+      "ownerId": "meng_po",
+      "description": "供亡魂最后一眼，短暂提升己方洞察，识破幻境破绽。",
+      "category": "support",
+      "tags": ["illusion", "memory", "support"],
+      "cooldown": 3,
+      "effects": [
+        { "type": "insight", "target": "ally", "value": 2 }
+      ]
+    },
+    {
+      "id": "fujiang_guard",
+      "name": "陈笙护卫",
+      "ownerId": "fujiang",
+      "description": "副将挡在前方，替玩家承受一次审判或攻击判定。",
+      "category": "defense",
+      "tags": ["defense", "trial", "combat"],
+      "cooldown": 3,
+      "effects": [
+        { "type": "intercept", "target": "ally", "value": 1 }
+      ]
+    },
+    {
+      "id": "fujiang_pact_resonance",
+      "name": "旧契同振",
+      "ownerId": "fujiang",
+      "description": "与玩家将军的旧契共鸣，双方下一技能冷却减一。",
+      "category": "support",
+      "tags": ["support", "combo"],
+      "cooldown": 4,
+      "effects": [
+        { "type": "cooldown_reduce", "target": "ally", "value": 1 },
+        { "type": "soul_shift", "target": "self", "soulDelta": { "ren": 1 } }
+      ]
+    },
+    {
+      "id": "fujiang_strike",
+      "name": "副将进击",
+      "ownerId": "fujiang",
+      "description": "陈笙挥刃进击，对敌方施加杀业追问压力。",
+      "category": "attack",
+      "tags": ["combat", "trial", "pressure"],
+      "cooldown": 1,
+      "effects": [
+        { "type": "pressure", "target": "enemy", "value": 1 },
+        { "type": "scenario_flag", "target": "scenario", "flag": "killing_inquiry" }
+      ]
+    },
+    {
+      "id": "phantom_obsession",
+      "name": "执念显现",
+      "ownerId": "phantom",
+      "description": "将未消执念化为实体，干扰敌方判断并引动心结。",
+      "category": "debuff",
+      "tags": ["illusion", "debuff", "soul"],
+      "cooldown": 2,
+      "effects": [
+        { "type": "confuse", "target": "enemy", "value": 1 },
+        { "type": "soul_shift", "target": "enemy", "soulDelta": { "wu": 1 } }
+      ]
+    },
+    {
+      "id": "phantom_karmic_shadow",
+      "name": "尘缘映影",
+      "ownerId": "phantom",
+      "description": "映照尘缘残影，在幻境抉择中复制己方上一技能效果。",
+      "category": "special",
+      "tags": ["illusion", "mirror"],
+      "cooldown": 4,
+      "effects": [
+        { "type": "mirror_last_skill", "target": "ally", "value": 1 }
+      ]
+    },
+    {
+      "id": "phantom_knot_bind",
+      "name": "心结缠绕",
+      "ownerId": "phantom",
+      "description": "以心结缠住敌方，使其下一回合无法使用审判类技能。",
+      "category": "control",
+      "tags": ["control", "trial"],
+      "cooldown": 3,
+      "effects": [
+        { "type": "silence_category", "target": "enemy", "value": 1, "category": "judgment" }
+      ]
+    },
+    {
+      "id": "head_dog_sniff_hunt",
+      "name": "嗅杀追索",
+      "ownerId": "head_dog",
+      "description": "以嗅觉追索亡魂所染杀业，在杀戮审判中自动获得一条罪证。",
+      "category": "judgment",
+      "tags": ["trial", "judgment", "evidence"],
+      "cooldown": 2,
+      "effects": [
+        { "type": "gain_evidence", "target": "self", "value": 1 },
+        { "type": "scenario_flag", "target": "scenario", "flag": "killing_scent" }
+      ]
+    },
+    {
+      "id": "head_dog_pack_hunt",
+      "name": "群犬围猎",
+      "ownerId": "head_dog",
+      "description": "唤群犬合围，对逃亡或潜行中的目标造成压制。",
+      "category": "attack",
+      "tags": ["combat", "stealth", "pressure"],
+      "cooldown": 1,
+      "effects": [
+        { "type": "pressure", "target": "enemy", "value": 2 },
+        { "type": "break_stealth", "target": "enemy", "value": 1 }
+      ]
+    },
+    {
+      "id": "head_dog_slaughter_trial",
+      "name": "杀戮审判",
+      "ownerId": "head_dog",
+      "description": "恶狗岭终审判决，以杀业证词强制推进审判阶段。",
+      "category": "judgment",
+      "tags": ["trial", "judgment", "ultimate"],
+      "cooldown": 5,
+      "effects": [
+        { "type": "force_trial_phase", "target": "scenario", "value": 1 },
+        { "type": "soul_shift", "target": "enemy", "soulDelta": { "zhi": 2 } }
+      ]
+    },
+    {
+      "id": "she_snake_stealth",
+      "name": "蛇影潜行",
+      "ownerId": "she",
+      "description": "化形蛇影，在光影潜行场景中降低被察觉概率。",
+      "category": "stealth",
+      "tags": ["stealth", "support"],
+      "cooldown": 2,
+      "effects": [
+        { "type": "stealth_up", "target": "ally", "value": 2 }
+      ]
+    },
+    {
+      "id": "she_spirit_venom",
+      "name": "异灵毒噬",
+      "ownerId": "she",
+      "description": "以蛇灵之毒侵蚀敌方，持续削弱其场景影响力。",
+      "category": "debuff",
+      "tags": ["debuff", "dot"],
+      "cooldown": 2,
+      "effects": [
+        { "type": "influence_down", "target": "enemy", "value": 1, "duration": 2 }
+      ]
+    },
+    {
+      "id": "she_hidden_change",
+      "name": "潜藏之变",
+      "ownerId": "she",
+      "description": "引动未知变数，随机改变当前场景的一条判定规则。",
+      "category": "special",
+      "tags": ["special", "scenario"],
+      "cooldown": 5,
+      "effects": [
+        { "type": "randomize_rule", "target": "scenario", "value": 1 }
+      ]
+    }
+  ],
+  "characterLoadouts": [
+    {
+      "characterId": "player",
+      "skillIds": [
+        "player_military_order",
+        "player_blade_strike",
+        "player_road_pass_ward",
+        "player_soul_resonance"
+      ]
+    },
+    {
+      "characterId": "tudi_po",
+      "skillIds": [
+        "tudi_po_verify_pass",
+        "tudi_po_guiding_words",
+        "tudi_po_cold_watch"
+      ]
+    },
+    {
+      "characterId": "meng_po",
+      "skillIds": [
+        "meng_po_soup",
+        "meng_po_memory_strip",
+        "meng_po_last_glance"
+      ]
+    },
+    {
+      "characterId": "fujiang",
+      "skillIds": [
+        "fujiang_guard",
+        "fujiang_pact_resonance",
+        "fujiang_strike"
+      ]
+    },
+    {
+      "characterId": "phantom",
+      "skillIds": [
+        "phantom_obsession",
+        "phantom_karmic_shadow",
+        "phantom_knot_bind"
+      ]
+    },
+    {
+      "characterId": "head_dog",
+      "skillIds": [
+        "head_dog_sniff_hunt",
+        "head_dog_pack_hunt",
+        "head_dog_slaughter_trial"
+      ]
+    },
+    {
+      "characterId": "she",
+      "skillIds": [
+        "she_snake_stealth",
+        "she_spirit_venom",
+        "she_hidden_change"
+      ]
+    }
+  ],
+  "scenarioTemplates": [
+    {
+      "eventId": "egouling_trial",
+      "name": "杀戮审判",
+      "description": "头犬以嗅觉追索杀业，玩家需在审判中自证或取舍。",
+      "playerCharacterId": "player",
+      "enemyCharacterId": "head_dog",
+      "allyCharacterIds": ["fujiang"],
+      "recommendedTags": ["trial", "judgment"]
+    },
+    {
+      "eventId": "jinji_stealth",
+      "name": "光影潜行",
+      "description": "借晨昏光影避过察觉，蛇灵可辅助潜行。",
+      "playerCharacterId": "player",
+      "enemyCharacterId": null,
+      "allyCharacterIds": ["she"],
+      "recommendedTags": ["stealth"]
+    },
+    {
+      "eventId": "yegui_deception",
+      "name": "欺诈辨识",
+      "description": "在真假难辨之言中识见本心，土地婆的路引核验尤为关键。",
+      "playerCharacterId": "player",
+      "enemyCharacterId": null,
+      "allyCharacterIds": ["tudi_po"],
+      "recommendedTags": ["deception", "verify"]
+    },
+    {
+      "eventId": "mihun_illusion",
+      "name": "幻境抉择",
+      "description": "虚实迷局中作出关键抉择，幻影与孟婆可破妄或乱心。",
+      "playerCharacterId": "player",
+      "enemyCharacterId": "phantom",
+      "allyCharacterIds": ["meng_po"],
+      "recommendedTags": ["illusion"]
+    },
+    {
+      "eventId": "huangquan_memories",
+      "name": "记忆残片",
+      "description": "在黄泉路上拼合碎裂记忆，孟婆专司此道。",
+      "playerCharacterId": "player",
+      "enemyCharacterId": null,
+      "allyCharacterIds": ["meng_po"],
+      "recommendedTags": ["memory", "flashback"]
+    },
+    {
+      "eventId": "lunhui_judgment",
+      "name": "轮回审判",
+      "description": "功过簿前终局审判，三魂共鸣与军令决将决定去向。",
+      "playerCharacterId": "player",
+      "enemyCharacterId": null,
+      "allyCharacterIds": ["fujiang", "phantom"],
+      "recommendedTags": ["trial", "judgment", "final"]
+    }
+  ]
+}

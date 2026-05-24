@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="512" viewBox="0 0 384 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6a6458"/>
+      <stop offset="100%" stop-color="#5ce1e6"/>
+    </linearGradient>
+  </defs>
+  <rect width="384" height="512" fill="url(#bg)" opacity="0.35"/>
+  <ellipse cx="192" cy="420" rx="120" ry="28" fill="#0f0e14" opacity="0.25"/>
+  <path d="M120 200 Q192 80 264 200 L240 380 H144 Z" fill="#faf6ff" opacity="0.15" stroke="#faf6ff" stroke-width="2"/>
+  <text x="192" y="440" text-anchor="middle" font-family="serif" font-size="22" fill="#faf6ff">野鬼村长</text>
+  <text x="192" y="468" text-anchor="middle" font-family="monospace" font-size="12" fill="#faf6ff" opacity="0.7">station_06</text>
+  <text x="192" y="490" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#faf6ff" opacity="0.5">PLACEHOLDER · 请替换 PNG</text>
+</svg>

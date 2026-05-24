@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>十三站 · 地府全景地图审核</title>
+    <link rel="stylesheet" href="/preview/gallery.css" />
+    <style>
+      .map-wrap {
+        padding: 20px 24px 48px;
+        overflow: auto;
+      }
+      .map-wrap img {
+        max-width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+      .map-meta {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-bottom: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>十三站 · 地府等距全景地图</h1>
+      <div class="toolbar">
+        <button type="button" onclick="location.href='/preview/character-gallery.html'">人物库</button>
+        <button type="button" onclick="location.reload()">刷新</button>
+      </div>
+    </header>
+    <main class="map-wrap">
+      <p class="map-meta">
+        资源路径：<code>public/assets/maps/difu_overworld_iso.png</code> · 逻辑坐标见
+        <code>src/data/difu-map.json</code>
+      </p>
+      <img src="/assets/maps/difu_overworld_iso.png" alt="地府等距全景地图" width="1536" height="1024" />
+    </main>
+  </body>
+</html>

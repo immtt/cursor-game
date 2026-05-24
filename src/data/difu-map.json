@@ -1,0 +1,99 @@
+{
+  "worldSize": { "w": 1536, "h": 1024 },
+  "compass": { "northLabel": "北", "eastLabel": "东" },
+  "nodes": [
+    { "id": "node_01", "stationId": "station_01", "x": 180, "y": 720, "label": "土地庙" },
+    { "id": "node_02", "stationId": "station_02", "x": 320, "y": 640, "label": "黄泉路" },
+    { "id": "node_03", "stationId": "station_03", "x": 460, "y": 560, "label": "望乡台" },
+    { "id": "node_04", "stationId": "station_04", "x": 580, "y": 680, "label": "恶狗岭" },
+    { "id": "node_05", "stationId": "station_05", "x": 700, "y": 520, "label": "金鸡山" },
+    { "id": "node_06", "stationId": "station_06", "x": 820, "y": 620, "label": "野鬼村" },
+    { "id": "node_07", "stationId": "station_07", "x": 940, "y": 480, "label": "迷魂殿" },
+    { "id": "node_08", "stationId": "station_08", "x": 1060, "y": 560, "label": "酆都城" },
+    { "id": "node_09", "stationId": "station_09", "x": 1180, "y": 640, "label": "十八层地狱" },
+    { "id": "node_10", "stationId": "station_10", "x": 1280, "y": 500, "label": "供养阁" },
+    { "id": "node_11", "stationId": "station_11", "x": 1360, "y": 420, "label": "鬼界堡" },
+    { "id": "node_12", "stationId": "station_12", "x": 1420, "y": 340, "label": "轮回司" },
+    { "id": "node_13", "stationId": "station_13", "x": 1480, "y": 260, "label": "还魂崖" }
+  ],
+  "paths": [
+    {
+      "id": "path_01_02",
+      "from": "node_01",
+      "to": "node_02",
+      "waypoints": [[180, 720], [240, 680], [320, 640]]
+    },
+    {
+      "id": "path_02_03",
+      "from": "node_02",
+      "to": "node_03",
+      "waypoints": [[320, 640], [390, 600], [460, 560]]
+    },
+    {
+      "id": "path_03_04",
+      "from": "node_03",
+      "to": "node_04",
+      "waypoints": [[460, 560], [520, 620], [580, 680]]
+    },
+    {
+      "id": "path_04_05",
+      "from": "node_04",
+      "to": "node_05",
+      "waypoints": [[580, 680], [640, 600], [700, 520]]
+    },
+    {
+      "id": "path_05_06",
+      "from": "node_05",
+      "to": "node_06",
+      "waypoints": [[700, 520], [760, 570], [820, 620]]
+    },
+    {
+      "id": "path_06_07",
+      "from": "node_06",
+      "to": "node_07",
+      "waypoints": [[820, 620], [880, 550], [940, 480]]
+    },
+    {
+      "id": "path_07_08",
+      "from": "node_07",
+      "to": "node_08",
+      "waypoints": [[940, 480], [1000, 520], [1060, 560]]
+    },
+    {
+      "id": "path_08_09",
+      "from": "node_08",
+      "to": "node_09",
+      "waypoints": [[1060, 560], [1120, 600], [1180, 640]]
+    },
+    {
+      "id": "path_09_10",
+      "from": "node_09",
+      "to": "node_10",
+      "waypoints": [[1180, 640], [1230, 570], [1280, 500]]
+    },
+    {
+      "id": "path_10_11",
+      "from": "node_10",
+      "to": "node_11",
+      "waypoints": [[1280, 500], [1320, 460], [1360, 420]]
+    },
+    {
+      "id": "path_11_12",
+      "from": "node_11",
+      "to": "node_12",
+      "waypoints": [[1360, 420], [1390, 380], [1420, 340]]
+    },
+    {
+      "id": "path_12_13",
+      "from": "node_12",
+      "to": "node_13",
+      "waypoints": [[1420, 340], [1450, 300], [1480, 260]]
+    }
+  ],
+  "entities": [
+    { "type": "npc", "stationId": "station_02", "x": 300, "y": 660, "radius": 48 },
+    { "type": "prop", "id": "mengpo_cauldron", "x": 350, "y": 620, "radius": 40, "label": "孟婆汤鼎" },
+    { "type": "prop", "id": "flower_field", "x": 400, "y": 580, "radius": 50, "label": "彼岸花田" }
+  ],
+  "playerSpawn": { "x": 180, "y": 720 }
+}

@@ -1,0 +1,12 @@
+{
+  "characters": [
+    { "id": "player", "name": "玩家将军", "group": "core", "path": "/assets/characters/core/player_default", "role": "主角" },
+    { "id": "tudi_po", "name": "土地婆", "group": "core", "path": "/assets/characters/core/tudi_po_default", "role": "接引" },
+    { "id": "meng_po", "name": "孟婆", "group": "core", "path": "/assets/characters/core/meng_po_default", "role": "黄泉路" },
+    { "id": "fujiang", "name": "副将陈笙", "group": "core", "path": "/assets/characters/core/fujiang_default", "role": "副将" },
+    { "id": "phantom", "name": "幻影", "group": "core", "path": "/assets/characters/core/phantom_default", "role": "执念" },
+    { "id": "head_dog", "name": "头犬", "group": "core", "path": "/assets/characters/core/head_dog_default", "role": "审判" },
+    { "id": "she", "name": "蛇灵", "group": "core", "path": "/assets/characters/core/she_default", "role": "异灵" }
+  ],
+  "stationsManifest": "/assets/stations-manifest.json"
+}
